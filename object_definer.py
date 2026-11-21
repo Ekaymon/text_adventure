@@ -1,8 +1,3 @@
-#ttk.Label(location_frm, text="Hello World!").grid(column=0, row=0)
-#ttk.Button(location_frm, text="Quit", command=root.destroy).grid(column=1, row=0)
-#(self, name, description, x, y, exits)
-#self, name, description, location):
-
 from tkinter import *
 from tkinter import ttk
 
@@ -30,21 +25,25 @@ def create_location():
     y = location_y_var.get()
     exits = location_exits_var.get()
 
-    new_location = name + "~" + description + "~" + x + "~" + y + "~" + exits
+    new_location = name + "~" + description + "~" + x + "~" + y + "~" + exits + "\n"
 
     file = open(file_path, "a")
     file.write(new_location)
+
+    file.close()
 
 def create_item():
     file_path = item_file_path_var.get()
     name = item_name_var.get()
     description = item_description_var.get()
-    location = item_location_var
+    location = item_location_var.get()
 
-    new_item = name + "~" + description + "~" + location
+    new_item = name + "~" + description + "~" + location + "\n"
 
     file = open(file_path, "a")
     file.write(new_item)
+
+    file.close()
 
 n = ttk.Notebook(root)
 n.pack(expand=True, fill="both", padx=10, pady=10)
@@ -91,7 +90,7 @@ def create_items_tab():
     location_label = ttk.Label(items_frm, text="LOCATION ID").grid(column=0, row=3)
     location_field = ttk.Entry(items_frm, textvariable=item_location_var).grid(column=1, row=3)
 
-    create_button = ttk.Button(items_frm, text="CREATE", command=create_location).grid(column=0, row=4)
+    create_button = ttk.Button(items_frm, text="CREATE", command=create_item).grid(column=0, row=4)
 
     exit_button = ttk.Button(items_frm, text="EXIT", command=root.destroy).grid(column=0, row=5)
 
