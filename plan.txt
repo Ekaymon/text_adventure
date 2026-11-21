@@ -1,0 +1,3 @@
+Room has an ID, a name, description text, and list of options
+Player enters options by number 
+Goes to corresponding room 
