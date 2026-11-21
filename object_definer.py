@@ -1,0 +1,101 @@
+#ttk.Label(location_frm, text="Hello World!").grid(column=0, row=0)
+#ttk.Button(location_frm, text="Quit", command=root.destroy).grid(column=1, row=0)
+#(self, name, description, x, y, exits)
+#self, name, description, location):
+
+from tkinter import *
+from tkinter import ttk
+
+root = Tk()
+root.title("Object Creator")
+root.geometry("600x400")
+
+location_file_path_var = StringVar()
+location_name_var = StringVar()
+location_description_var = StringVar()
+location_x_var = StringVar()
+location_y_var = StringVar()
+location_exits_var = StringVar()
+
+item_file_path_var = StringVar()
+item_name_var = StringVar()
+item_description_var = StringVar()
+item_location_var = StringVar()
+
+def create_location():
+    file_path = location_file_path_var.get()
+    name = location_name_var.get()
+    description = location_description_var.get()
+    x = location_x_var.get()
+    y = location_y_var.get()
+    exits = location_exits_var.get()
+
+    new_location = name + "~" + description + "~" + x + "~" + y + "~" + exits
+
+    file = open(file_path, "a")
+    file.write(new_location)
+
+def create_item():
+    file_path = item_file_path_var.get()
+    name = item_name_var.get()
+    description = item_description_var.get()
+    location = item_location_var
+
+    new_item = name + "~" + description + "~" + location
+
+    file = open(file_path, "a")
+    file.write(new_item)
+
+n = ttk.Notebook(root)
+n.pack(expand=True, fill="both", padx=10, pady=10)
+
+def create_locations_tab():
+    location_frm = ttk.Frame(n)
+    n.add(location_frm, text="LOCATION")
+
+    file_label = ttk.Label(location_frm, text="FILE PATH").grid(column=0, row=0)
+    file_field = ttk.Entry(location_frm, textvariable=location_file_path_var).grid(column=1, row=0)
+
+    name_label = ttk.Label(location_frm, text="NAME").grid(column=0, row=1)
+    name_field = ttk.Entry(location_frm, textvariable=location_name_var).grid(column=1, row=1)
+
+    description_label = ttk.Label(location_frm, text="DESCRIPTION").grid(column=0, row=2)
+    description_field = ttk.Entry(location_frm, textvariable=location_description_var).grid(column=1, row=2)
+
+    x_label = ttk.Label(location_frm, text="X COORDINATE ").grid(column=0, row=3)
+    x_field = ttk.Entry(location_frm, textvariable=location_x_var).grid(column=1, row=3)
+
+    y_label = ttk.Label(location_frm, text="Y COORDINATE ").grid(column=0, row=4)
+    y_field = ttk.Entry(location_frm, textvariable=location_y_var).grid(column=1, row=4)
+
+    exits_label = ttk.Label(location_frm, text="EXITS").grid(column=0, row=5)
+    exits_field = ttk.Entry(location_frm, textvariable=location_exits_var).grid(column=1, row=5)
+
+    create_button = ttk.Button(location_frm, text="CREATE", command=create_location).grid(column=0, row=6)
+
+    exit_button = ttk.Button(location_frm, text="EXIT", command=root.destroy).grid(column=0, row=7)
+
+def create_items_tab():
+    items_frm = ttk.Frame(n)
+    n.add(items_frm, text="ITEM")
+
+    file_label = ttk.Label(items_frm, text="FILE PATH").grid(column=0, row=0)
+    file_field = ttk.Entry(items_frm, textvariable=item_file_path_var).grid(column=1, row=0)
+
+    name_label = ttk.Label(items_frm, text="NAME").grid(column=0, row=1)
+    name_field = ttk.Entry(items_frm, textvariable=item_name_var).grid(column=1, row=1)
+
+    description_label = ttk.Label(items_frm, text="DESCRIPTION").grid(column=0, row=2)
+    description_field = ttk.Entry(items_frm, textvariable=item_description_var).grid(column=1, row=2)
+
+    location_label = ttk.Label(items_frm, text="LOCATION ID").grid(column=0, row=3)
+    location_field = ttk.Entry(items_frm, textvariable=item_location_var).grid(column=1, row=3)
+
+    create_button = ttk.Button(items_frm, text="CREATE", command=create_location).grid(column=0, row=4)
+
+    exit_button = ttk.Button(items_frm, text="EXIT", command=root.destroy).grid(column=0, row=5)
+
+create_locations_tab()
+create_items_tab()
+
+root.mainloop()
