@@ -1,9 +1,10 @@
 class Location:
-    def __init__(self, name: str, description: str, options: dict, items: dict):
+    def __init__(self, name: str, description: str, options: dict, items: dict, custom_code=""):
         self.name = name
         self.description = description
         self.options = options
         self.items = items
+        self.custom_code = custom_code
 
     def add_option(self, input, destination):
         self.options[input] = [destination]
