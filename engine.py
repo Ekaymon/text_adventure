@@ -35,4 +35,12 @@ while playing:
             print(f"{i}. {key}")
             i += 1
 
+        choice = -1
+
+        while choice < 1 or choice > len(locations[current_location].options.items()):
+            try:
+                choice = int(input("> "))
+            except:
+                print("Enter a number corresponding to a choice.")
+
     playing = 0
