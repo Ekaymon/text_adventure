@@ -17,6 +17,11 @@ item_name_var = StringVar()
 item_description_var = StringVar()
 item_location_var = StringVar()
 
+lock_file_path_var = StringVar()
+lock_location_var = StringVar()
+lock_requirement_var = StringVar()
+lock_change_var = StringVar()
+
 def create_location():
     file_path = location_file_path_var.get()
     name = location_name_var.get()
@@ -42,6 +47,19 @@ def create_item():
 
     file = open(file_path, "a")
     file.write(new_item)
+
+    file.close()
+
+def create_lock():
+    file_path = lock_file_path_var.get()
+    location = lock_location_var.get()
+    requirement = lock_requirement_var.get()
+    change = lock_change_var.get()
+
+    new_lock = location + "~" + requirement + "~" + change + "\n"
+
+    file = open(file_path, "a")
+    file.write(new_lock)
 
     file.close()
 
@@ -94,7 +112,28 @@ def create_items_tab():
 
     exit_button = ttk.Button(items_frm, text="EXIT", command=root.destroy).grid(column=0, row=5)
 
+def create_locks_tab():
+    locks_frm = ttk.Frame(n)
+    n.add(locks_frm, text="LOCKS")
+
+    file_label = ttk.Label(locks_frm, text="FILE PATH").grid(column=0, row=0)
+    file_field = ttk.Entry(locks_frm, textvariable=lock_file_path_var).grid(column=1, row=0)
+
+    location_label = ttk.Label(locks_frm, text="LOCATION").grid(column=0, row=1)
+    location_field = ttk.Entry(locks_frm, textvariable=lock_location_var).grid(column=1, row=1)
+
+    requirement_label = ttk.Label(locks_frm, text="REQUIRED ITEM").grid(column=0, row=2)
+    requirement_field = ttk.Entry(locks_frm, textvariable=lock_requirement_var).grid(column=1, row=2)
+
+    change_label = ttk.Label(locks_frm, text="NEW EXIT VALUE").grid(column=0, row=4)
+    change_entry = ttk.Entry(locks_frm, textvariable=lock_change_var).grid(column=1, row=4)
+
+    create_button = ttk.Button(locks_frm, text="CREATE", command=create_lock).grid(column=0, row=5)
+
+    exit_button = ttk.Button(locks_frm, text="EXIT", command=root.destroy).grid(column=0, row=6)
+
 create_locations_tab()
 create_items_tab()
+create_locks_tab()
 
 root.mainloop()
