@@ -5,12 +5,19 @@ root = Tk()
 root.title("Object Creator")
 root.geometry("600x400")
 
+n = ttk.Notebook(root)
+n.pack(expand=True, fill="both", padx=10, pady=10)
+
+#define all the variables
 location_file_path_var = StringVar()
 location_name_var = StringVar()
 location_description_var = StringVar()
 location_x_var = StringVar()
 location_y_var = StringVar()
-location_exits_var = StringVar()
+location_north_var = BooleanVar()
+location_east_var = BooleanVar()
+location_south_var = BooleanVar()
+location_west_var = BooleanVar()
 
 item_file_path_var = StringVar()
 item_name_var = StringVar()
@@ -20,7 +27,10 @@ item_location_var = StringVar()
 lock_file_path_var = StringVar()
 lock_location_var = StringVar()
 lock_requirement_var = StringVar()
-lock_change_var = StringVar()
+lock_north_var = BooleanVar()
+lock_east_var = BooleanVar()
+lock_south_var = BooleanVar()
+lock_west_var = BooleanVar()
 
 def create_location():
     file_path = location_file_path_var.get()
@@ -28,9 +38,23 @@ def create_location():
     description = location_description_var.get()
     x = location_x_var.get()
     y = location_y_var.get()
-    exits = location_exits_var.get()
+    north = location_north_var.get()
+    east = location_east_var.get()
+    south = location_south_var.get()
+    west = location_west_var.get()
 
-    new_location = name + "~" + description + "~" + x + "~" + y + "~" + exits + "\n"
+    exits = 15
+
+    if north:
+        exits -= 1
+    if east:
+        exits -= 2
+    if south:
+        exits -= 4
+    if west:
+        exits -= 8
+
+    new_location = name + "~" + description + "~" + x + "~" + y + "~" + str(exits) + "\n"
 
     file = open(file_path, "a")
     file.write(new_location)
@@ -54,17 +78,30 @@ def create_lock():
     file_path = lock_file_path_var.get()
     location = lock_location_var.get()
     requirement = lock_requirement_var.get()
-    change = lock_change_var.get()
+    north = lock_north_var.get()
+    east = lock_east_var.get()
+    south = lock_south_var.get()
+    west = lock_west_var.get()
 
-    new_lock = location + "~" + requirement + "~" + change + "\n"
+    exits = 15
+
+    if north:
+        exits -= 1
+    if east:
+        exits -= 2
+    if south:
+        exits -= 4
+    if west:
+        exits -= 8
+
+    new_lock = location + "~" + requirement + "~" + str(exits) + "\n"
 
     file = open(file_path, "a")
     file.write(new_lock)
 
     file.close()
 
-n = ttk.Notebook(root)
-n.pack(expand=True, fill="both", padx=10, pady=10)
+
 
 def create_locations_tab():
     location_frm = ttk.Frame(n)
@@ -86,11 +123,14 @@ def create_locations_tab():
     y_field = ttk.Entry(location_frm, textvariable=location_y_var).grid(column=1, row=4)
 
     exits_label = ttk.Label(location_frm, text="EXITS").grid(column=0, row=5)
-    exits_field = ttk.Entry(location_frm, textvariable=location_exits_var).grid(column=1, row=5)
+    north_button = ttk.Checkbutton(location_frm, text="NORTH", variable=location_north_var).grid(column=1, row=5)
+    east_button = ttk.Checkbutton(location_frm, text="EAST", variable=location_east_var).grid(column=1, row=6)
+    south_button = ttk.Checkbutton(location_frm, text="SOUTH", variable=location_south_var).grid(column=1, row=7)
+    west_button = ttk.Checkbutton(location_frm, text="WEST", variable=location_west_var).grid(column=1, row=8)
 
-    create_button = ttk.Button(location_frm, text="CREATE", command=create_location).grid(column=0, row=6)
+    create_button = ttk.Button(location_frm, text="CREATE", command=create_location).grid(column=0, row=9)
 
-    exit_button = ttk.Button(location_frm, text="EXIT", command=root.destroy).grid(column=0, row=7)
+    exit_button = ttk.Button(location_frm, text="EXIT", command=root.destroy).grid(column=0, row=10)
 
 def create_items_tab():
     items_frm = ttk.Frame(n)
@@ -125,12 +165,15 @@ def create_locks_tab():
     requirement_label = ttk.Label(locks_frm, text="REQUIRED ITEM").grid(column=0, row=2)
     requirement_field = ttk.Entry(locks_frm, textvariable=lock_requirement_var).grid(column=1, row=2)
 
-    change_label = ttk.Label(locks_frm, text="NEW EXIT VALUE").grid(column=0, row=4)
-    change_entry = ttk.Entry(locks_frm, textvariable=lock_change_var).grid(column=1, row=4)
+    exits_label = ttk.Label(locks_frm, text="EXITS").grid(column=0, row=3)
+    north_button = ttk.Checkbutton(locks_frm, text="NORTH", variable=lock_north_var).grid(column=1, row=3)
+    east_button = ttk.Checkbutton(locks_frm, text="EAST", variable=lock_east_var).grid(column=1, row=4)
+    south_button = ttk.Checkbutton(locks_frm, text="SOUTH", variable=lock_south_var).grid(column=1, row=5)
+    west_button = ttk.Checkbutton(locks_frm, text="WEST", variable=lock_west_var).grid(column=1, row=6)
 
-    create_button = ttk.Button(locks_frm, text="CREATE", command=create_lock).grid(column=0, row=5)
+    create_button = ttk.Button(locks_frm, text="CREATE", command=create_lock).grid(column=0, row=7)
 
-    exit_button = ttk.Button(locks_frm, text="EXIT", command=root.destroy).grid(column=0, row=6)
+    exit_button = ttk.Button(locks_frm, text="EXIT", command=root.destroy).grid(column=0, row=8)
 
 create_locations_tab()
 create_items_tab()
