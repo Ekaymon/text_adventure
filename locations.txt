@@ -1,1 +1,3 @@
-Test~Test Location~0~0~15~Key&Sword~on the table&on the floor
+corridor1~You stand in an old corridor, and can just barely see a light at the Norther end.~0~0~14~~
+room1~You stand in a small room, dimly lit by torches.~0~1~11~key~on the floor
+deadend1~The door opens and you stand in an empty room. It then shuts behind you.~1~0~15~~

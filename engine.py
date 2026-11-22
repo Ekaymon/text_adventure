@@ -1,12 +1,11 @@
 class Location:
-    def __init__(self, name: str, description: str, x: int, y: int, exits: int, item_names: list, item_locations: list):
+    def __init__(self, name: str, description: str, x: int, y: int, exits: int, items: dict):
         self.name = name
         self.description = description
         self.x = x
         self.y = y
         self.exits = exits
-        self.item_names = item_names
-        self.item_locations = item_locations
+        self.items = items
 
 class Item:
     def __init__(self, name: str, description: str, location: int):
@@ -28,6 +27,9 @@ class Player:
         self.location = location
         self.inventory = inventory
 
+    def collect_item(self, item: Item):
+        self.inventory.append(item)
+
 world = []
 items = []
 locks = []
@@ -42,11 +44,14 @@ def initialise_game():
         fields = line.strip().split("~")
         try:
             item_names = fields[5].strip().split("&")
-            item_locations = fields[6].strip().split("&")
+            item_descriptions = fields[6].strip().split("&")
+
+            location_items = {}
+            for i in range(len(item_names)):
+                location_items.update({item_names[i]: item_descriptions[i]})
         except:
-            item_names = []
-            item_locations = []
-        new_location = Location(fields[0], fields[1], int(fields[2]), int(fields[3]), int(fields[4]), item_names, item_locations)
+            location_items = {}
+        new_location = Location(fields[0], fields[1], int(fields[2]), int(fields[3]), int(fields[4]), location_items)
 
         world.append(new_location)
 
@@ -64,7 +69,7 @@ def initialise_game():
 
         locks.append(new_lock)
 
-    return Player("Test", 0, 0, 0, ())
+    return Player("Test", 0, 0, 0, [])
 
 def get_exits(location):
     exits_number = world[location].exits
@@ -89,6 +94,23 @@ def get_exits(location):
 
     return exits_list
 
+def collect_item(item_name, location, player: Player):
+    for item in items:
+        if item.name == item_name and item.location == location:
+
+            try:
+                del world[location].items[item_name]
+                player.collect_item(item)
+                item.location = -1
+            except:
+                print("Item doesn't exist at location.")
+                break
+
+def get_location(x, y):
+    for i in range(len(world)):
+        if world[i].x == x and world[i].y == y:
+            return i
+
 def main():
     player = initialise_game()
 
@@ -96,12 +118,29 @@ def main():
 
     try:
         while playing:
+            player.location = get_location(player.x, player.y)
             current_location = player.location
+
+            player_inventory = []
+            for i in range(len(player.inventory)):
+                player_inventory.append(player.inventory[i].name)
+
+            for i in range(len(locks)):
+                if locks[i].location == current_location:
+                    if locks[i].requirement in player_inventory:
+                        world[current_location].exits = locks[i].change
 
             print(world[current_location].description)
 
-            for i in range(len(world[current_location].item_names)):
-                print(f"You see a {world[current_location].item_names[i]} {world[current_location].item_locations[i]}")
+            item_names = list(world[current_location].items.keys())
+            item_locations = list(world[current_location].items.values())
+
+            try:
+                if item_names[0] != "":
+                    for i in range(len(item_names)):
+                        print(f"You see a {item_names[i]} {item_locations[i]}")
+            except:
+                pass
 
             exits = get_exits(current_location)
 
@@ -109,26 +148,38 @@ def main():
 
             if choice == "north":
                 if exits[0]:
-                    pass
+                    player.y += 1
                 else:
                     print("You can't go North.")
             elif choice == "east":
                 if exits[1]:
-                    pass
+                    player.x += 1
                 else:
                     print("You can't go East.")
             elif choice == "south":
                 if exits[2]:
-                    pass
+                    player.y -= 1
                 else:
                     print("You can't go South.")
             elif choice == "west":
                 if exits[3]:
-                    pass
+                    player.x -= 1
                 else:
                     print("You can't go West.")
+            elif choice == "check inventory":
+                for i in range(len(player.inventory)):
+                    print(f"{player.inventory[i].name} - {player.inventory[i].description}")
             else:
-                print("Unrecognisded command")
+                command = choice.strip().split(" ")
+                if command[0] == "pick":
+                    if command[2] in (item_names):
+                        collect_item(command[2], current_location, player)
+                    else:
+                        print(f"There is no {command[2]} here.")
+                else:
+                    print("Unrecognised command.")
+
+            print("")
 
     except KeyboardInterrupt:
         print("Quitting")
