@@ -101,8 +101,6 @@ def create_lock():
 
     file.close()
 
-
-
 def create_locations_tab():
     location_frm = ttk.Frame(n)
     n.add(location_frm, text="LOCATION")

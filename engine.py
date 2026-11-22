@@ -92,28 +92,29 @@ def main():
         print(world[current_location].description)
         exits = get_exits(current_location)
 
-        i = 1
-        if exits[0] == 1:
-            print(f"{i}. Go North")
-            i += 1
-        if exits[1] == 1:
-            print(f"{i}. Go East")
-            i += 1
-        if exits[2] == 1:
-            print(f"{i}. Go South")
-            i += 1
-        if exits[3] == 1:
-            print(f"{i}. Go West")
-            i += 1
+        choice = input("> ").strip().lower()
 
-        choice = 0
-        while choice < 1 or choice > len(exits):
-            try:
-                choice = int(input("> "))
-            except KeyboardInterrupt:
-                print("Exiting game.")
-                quit()
-            except:
-                print("Select one of the choices by entering its number.")
+        if choice == "north":
+            if exits[0]:
+                pass
+            else:
+                print("You can't go North.")
+        elif choice == "east":
+            if exits[1]:
+                pass
+            else:
+                print("You can't go East.")
+        elif choice == "south":
+            if exits[2]:
+                pass
+            else:
+                print("You can't go South.")
+        elif choice == "west":
+            if exits[3]:
+                pass
+            else:
+                print("You can't go West.")
+        else:
+            print("Unrecognisded command")
 
 main()
