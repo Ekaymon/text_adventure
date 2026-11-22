@@ -67,6 +67,17 @@ def create_location(description_field: Text):
 
     file.close()
 
+    location_name_var.set("")
+    description_field.delete("1.0", "end")
+    location_x_var.set("")
+    location_y_var.set("")
+    location_north_var.set(False)
+    location_east_var.set(False)
+    location_south_var.set(False)
+    location_west_var.set(False)
+    location_item_names_var.set("")
+    location_item_locations_var.set("")
+
 def create_item():
     file_path = item_file_path_var.get()
     name = item_name_var.get()
@@ -79,6 +90,10 @@ def create_item():
     file.write(new_item)
 
     file.close()
+
+    item_name_var.set("")
+    item_description_var.set("")
+    item_location_var.set("")
 
 def create_lock(description_field: Text):
     file_path = lock_file_path_var.get()
@@ -109,6 +124,13 @@ def create_lock(description_field: Text):
 
     file.close()
 
+    lock_location_var.set("")
+    lock_requirement_var.set("")
+    lock_north_var.set(False)
+    lock_east_var.set(False)
+    lock_south_var.set(False)
+    description_field.delete("1.0", "end")
+
 def clear_file():
     file_path = clear_file_path_var.get()
     confirm = clear_confirm_var.get()
@@ -122,6 +144,9 @@ def clear_file():
             print("You must check the box to wipe a file.")
     else:
         print("THAT IS NOT A TEXT FILE. WILL NOT CLEAR.")
+
+    clear_file_path_var.set("")
+    clear_confirm_var.set(False)
 
 def create_locations_tab():
     location_frm = ttk.Frame(n)
