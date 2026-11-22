@@ -1,3 +1,0 @@
-corridor1~You stand in a corridor. There is a locked door to your east, and an open one to your north.~0~0~14~~
-room1~You stand in a mostly empty room.~0~1~11~key~on a small table.
-room2~You stand in a mostly empty room. The door locks again behind you.~1~0~15~~
