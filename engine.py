@@ -14,10 +14,11 @@ class Item:
         self.location = location
 
 class Lock:
-    def __init__(self, location: int, requirement: str, change: int):
+    def __init__(self, location: int, requirement: str, change: int, new_description: str):
         self.location = location
         self.requirement = requirement
         self.change = change
+        self.new_description = new_description
 
 class Player:
     def __init__(self, name: str, x: int, y: int, location: int, inventory: list):
@@ -65,7 +66,7 @@ def initialise_game():
     file = open(locks_file, "r")
     for line in file:
         fields = line.strip().split("~")
-        new_lock = Lock(int(fields[0]), fields[1], int(fields[2]))
+        new_lock = Lock(int(fields[0]), fields[1], int(fields[2]), fields[3])
 
         locks.append(new_lock)
 
@@ -129,6 +130,7 @@ def main():
                 if locks[i].location == current_location:
                     if locks[i].requirement in player_inventory:
                         world[current_location].exits = locks[i].change
+                        world[current_location].description = locks[i].new_description
 
             print(world[current_location].description)
 

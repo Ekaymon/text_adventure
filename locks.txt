@@ -1,1 +1,1 @@
-0~key~12
+0~key~12~You stand in a long corridor. There is a door to your east that you could unlock with your new key.~
