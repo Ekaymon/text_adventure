@@ -1,0 +1,4 @@
+room0~You find yourself in a small room. There is no furniture aside from a small wall-mounted torch. You can see two doors, one to your left and one to your right. ~0~0~5~~
+room1~You enter the room. Unlike the previous one, this room is fully furnished. It looks to have been a bedroom, however the bed doesn't seem to have been used in some time. There are no exits other than the door you entered through.~-1~0~13~small_key~on a bedside table.
+room2~You enter a small room. You see a door at the northern end, however it is locked. This room is also unfurnished, and lit by a single wall-mounted torch.~1~0~7~~
+room3~You enter the room and the door slams shut behind you. There is no way out, and you eventually die of thirst.~1~1~15~~
