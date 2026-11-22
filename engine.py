@@ -1,10 +1,12 @@
 class Location:
-    def __init__(self, name: str, description: str, x: int, y: int, exits: int):
+    def __init__(self, name: str, description: str, x: int, y: int, exits: int, item_names: list, item_locations: list):
         self.name = name
         self.description = description
         self.x = x
         self.y = y
         self.exits = exits
+        self.item_names = item_names
+        self.item_locations = item_locations
 
 class Item:
     def __init__(self, name: str, description: str, location: int):
@@ -38,7 +40,13 @@ def initialise_game():
     file = open(locations_file, "r")
     for line in file:
         fields = line.strip().split("~")
-        new_location = Location(fields[0], fields[1], int(fields[2]), int(fields[3]), int(fields[4]))
+        try:
+            item_names = fields[5].strip().split("&")
+            item_locations = fields[6].strip().split("&")
+        except:
+            item_names = []
+            item_locations = []
+        new_location = Location(fields[0], fields[1], int(fields[2]), int(fields[3]), int(fields[4]), item_names, item_locations)
 
         world.append(new_location)
 
@@ -86,35 +94,44 @@ def main():
 
     playing = 1
 
-    while playing:
-        current_location = player.location
+    try:
+        while playing:
+            current_location = player.location
 
-        print(world[current_location].description)
-        exits = get_exits(current_location)
+            print(world[current_location].description)
 
-        choice = input("> ").strip().lower()
+            for i in range(len(world[current_location].item_names)):
+                print(f"You see a {world[current_location].item_names[i]} {world[current_location].item_locations[i]}")
 
-        if choice == "north":
-            if exits[0]:
-                pass
+            exits = get_exits(current_location)
+
+            choice = input("> ").strip().lower()
+
+            if choice == "north":
+                if exits[0]:
+                    pass
+                else:
+                    print("You can't go North.")
+            elif choice == "east":
+                if exits[1]:
+                    pass
+                else:
+                    print("You can't go East.")
+            elif choice == "south":
+                if exits[2]:
+                    pass
+                else:
+                    print("You can't go South.")
+            elif choice == "west":
+                if exits[3]:
+                    pass
+                else:
+                    print("You can't go West.")
             else:
-                print("You can't go North.")
-        elif choice == "east":
-            if exits[1]:
-                pass
-            else:
-                print("You can't go East.")
-        elif choice == "south":
-            if exits[2]:
-                pass
-            else:
-                print("You can't go South.")
-        elif choice == "west":
-            if exits[3]:
-                pass
-            else:
-                print("You can't go West.")
-        else:
-            print("Unrecognisded command")
+                print("Unrecognisded command")
+
+    except KeyboardInterrupt:
+        print("Quitting")
+        quit()
 
 main()

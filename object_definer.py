@@ -18,6 +18,8 @@ location_north_var = BooleanVar()
 location_east_var = BooleanVar()
 location_south_var = BooleanVar()
 location_west_var = BooleanVar()
+location_item_names_var = StringVar()
+location_item_locations_var = StringVar()
 
 item_file_path_var = StringVar()
 item_name_var = StringVar()
@@ -42,6 +44,8 @@ def create_location():
     east = location_east_var.get()
     south = location_south_var.get()
     west = location_west_var.get()
+    item_names = location_item_names_var.get()
+    item_locations = location_item_locations_var.get()
 
     exits = 15
 
@@ -54,7 +58,7 @@ def create_location():
     if west:
         exits -= 8
 
-    new_location = name + "~" + description + "~" + x + "~" + y + "~" + str(exits) + "\n"
+    new_location = name + "~" + description + "~" + x + "~" + y + "~" + str(exits) + "~" + item_names + "~" + item_locations + "\n"
 
     file = open(file_path, "a")
     file.write(new_location)
@@ -126,9 +130,15 @@ def create_locations_tab():
     south_button = ttk.Checkbutton(location_frm, text="SOUTH", variable=location_south_var).grid(column=1, row=7)
     west_button = ttk.Checkbutton(location_frm, text="WEST", variable=location_west_var).grid(column=1, row=8)
 
-    create_button = ttk.Button(location_frm, text="CREATE", command=create_location).grid(column=0, row=9)
+    items_names_label = ttk.Label(location_frm, text="ITEMS").grid(column=0, row=9)
+    items_names_field = ttk.Entry(location_frm, textvariable=location_item_names_var).grid(column=1, row=9)
 
-    exit_button = ttk.Button(location_frm, text="EXIT", command=root.destroy).grid(column=0, row=10)
+    items_locations_label = ttk.Label(location_frm, text="LOCATIONS").grid(column=0, row=10)
+    items_locations_field = ttk.Entry(location_frm, textvariable=location_item_locations_var).grid(column=1, row=10)
+
+    create_button = ttk.Button(location_frm, text="CREATE", command=create_location).grid(column=0, row=11)
+
+    exit_button = ttk.Button(location_frm, text="EXIT", command=root.destroy).grid(column=0, row=12)
 
 def create_items_tab():
     items_frm = ttk.Frame(n)
